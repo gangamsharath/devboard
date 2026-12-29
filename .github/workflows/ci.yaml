@@ -18,7 +18,7 @@ jobs:
 
       - name: Install Node.js dependencies
         working-directory: ./frontend
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
       - name: Run linters
         uses: wearerequired/lint-action@v3
@@ -26,7 +26,7 @@ jobs:
           eslint: true
           eslint_dir: frontend/
           prettier: true
-          prettier_dir: frontend/   
+          prettier_dir: frontend/ 
         
   build-and-push:
     needs: code-lint

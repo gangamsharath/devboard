@@ -17,13 +17,16 @@ jobs:
           node-version: 24
 
       - name: Install Node.js dependencies
+        working-directory: ./backend   # Folder containing package.json & package-lock.json
         run: npm ci
 
       - name: Run linters
         uses: wearerequired/lint-action@v3
         with:
           eslint: true
-          prettier: true       
+          eslint_dir: backend/         # Tells ESLint where to run
+          prettier: true
+          prettier_dir: backend/       # Tells Prettier where to run     
         
   build-and-push:
     needs: code-lint

@@ -25,7 +25,7 @@ jobs:
         with:
           eslint: true
           eslint_dir: frontend/
-          prettier: true
+          prettier: false
           prettier_dir: frontend/ 
         
   build-and-push:

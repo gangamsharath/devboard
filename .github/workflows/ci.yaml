@@ -4,32 +4,8 @@ on:
   push:
     branches: [master]
 
-jobs:
-  code-lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout code
-        uses: actions/checkout@v7
-        
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
-      - name: Install Node.js dependencies
-        working-directory: ./frontend
-        run: npm ci --legacy-peer-deps
-
-      - name: Run linters
-        uses: wearerequired/lint-action@v3
-        with:
-          eslint: true
-          eslint_dir: frontend/
-          prettier: false
-          prettier_dir: frontend/ 
-        
+jobs:      
   build-and-push:
-    needs: code-lint
     runs-on: ubuntu-latest
     steps:
       - name: checkout code

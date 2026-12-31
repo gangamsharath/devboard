@@ -75,6 +75,9 @@ jobs:
 
       
       steps:
+        - name: chehout code
+          uses: actions/checkout@v7
+          
         - name: setup golang
           uses: actions/setup-go@v7
           with:

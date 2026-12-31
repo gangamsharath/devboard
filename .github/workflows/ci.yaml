@@ -81,9 +81,8 @@ jobs:
         - name: setup golang
           uses: actions/setup-go@v7
           with:
-            go-version: '1.23'
-            go-version-file: 'go.mod'
-            cache-dependency-path: 'go.sum'
+            go-version-file: backend/go.mod
+            cache-dependency-path: backend/go.sum
             
         - name: run go formating
           run: go fmt
@@ -97,6 +96,7 @@ jobs:
           uses: golangci/golangci-lint-action@v9
           with:
             version: latest
+            working-directory: backend
 
         - name: run test
           run: go test

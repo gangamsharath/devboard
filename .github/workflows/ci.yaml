@@ -70,6 +70,7 @@ jobs:
   #         run: npm run test
 
   backend:
+      needs: frontend
       runs-on: ubuntu-latest #runs on github runner
       defaults:
         run:
